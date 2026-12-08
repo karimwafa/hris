@@ -1,0 +1,30 @@
+# Compose khusus server yang sudah memakai PostgreSQL & Nginx bawaan aaPanel di host.
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: fp_redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+
+  api:
+    build: ./backend
+    container_name: fp_api
+    restart: unless-stopped
+    network_mode: host
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+    depends_on:
+      - redis
+
+  web:
+    build: ./web
+    container_name: fp_web
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      API_UPSTREAM: 127.0.0.1:8080
+    depends_on:
+      - api

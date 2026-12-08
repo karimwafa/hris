@@ -1,0 +1,18 @@
+-- 000002_seed_defaults.down.sql
+
+DELETE FROM pph21_ter_rates;
+DELETE FROM pay_groups WHERE code IN ('STAFF_MONTHLY', 'OPERATOR_WEEKLY');
+DELETE FROM late_penalty_rules WHERE policy_id IN (SELECT id FROM payroll_policies WHERE code = 'DEFAULT_FACTORY');
+DELETE FROM overtime_rule_tiers WHERE policy_id IN (SELECT id FROM payroll_policies WHERE code = 'DEFAULT_FACTORY');
+DELETE FROM payroll_policies WHERE code = 'DEFAULT_FACTORY';
+DELETE FROM salary_components WHERE code IN (
+    'BASIC_SALARY','FIXED_ALLOWANCE','MEAL_ALLOWANCE','TRANSPORT_ALLOWANCE','SHIFT_ALLOWANCE',
+    'OVERTIME_PAY','PPH21_ALLOWANCE','BONUS_MANUAL','LATE_PENALTY','ABSENT_DEDUCTION',
+    'BPJS_KES_EMP','BPJS_JHT_EMP','BPJS_JP_EMP','LOAN_INSTALLMENT','PPH21_DEDUCTION',
+    'BPJS_KES_COMP','BPJS_JHT_COMP','BPJS_JP_COMP','BPJS_JKK_COMP','BPJS_JKM_COMP'
+);
+DELETE FROM leave_types WHERE code IN ('CT', 'SKT', 'IZN', 'IZK');
+DELETE FROM shifts WHERE code IN ('S1', 'S2', 'S3', 'NS');
+DELETE FROM positions WHERE code IN ('OPR', 'LDR', 'SPV', 'MGR', 'HR');
+DELETE FROM departments WHERE code IN ('PROD', 'QC', 'WH', 'MAINT', 'HRGA');
+DELETE FROM factory_locations WHERE code = 'PABRIK-UTAMA';

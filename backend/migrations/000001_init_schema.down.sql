@@ -1,0 +1,32 @@
+-- 000001_init_schema.down.sql
+
+DROP TABLE IF EXISTS audit_logs;
+DROP TABLE IF EXISTS loan_installments;
+DROP TABLE IF EXISTS payslip_items;
+DROP TABLE IF EXISTS payslips;
+DROP TABLE IF EXISTS payroll_periods;
+DROP TABLE IF EXISTS employee_loans;
+DROP TABLE IF EXISTS pph21_ter_rates;
+DROP TABLE IF EXISTS employee_salary_items;
+DROP TABLE IF EXISTS employee_salary_structures;
+DROP TABLE IF EXISTS salary_components;
+DROP TABLE IF EXISTS overtime_requests;
+DROP TABLE IF EXISTS leave_requests;
+DROP TABLE IF EXISTS leave_balances;
+DROP TABLE IF EXISTS leave_types;
+DROP TABLE IF EXISTS attendance_corrections;
+DROP TABLE IF EXISTS daily_attendances;
+DROP TABLE IF EXISTS attendance_logs;
+DROP TABLE IF EXISTS shift_swap_requests;
+DROP TABLE IF EXISTS employee_shift_schedules;
+DROP TABLE IF EXISTS work_calendars;
+DROP TABLE IF EXISTS shifts;
+DROP TABLE IF EXISTS employees;
+DROP TABLE IF EXISTS pay_groups;
+DROP TABLE IF EXISTS late_penalty_rules;
+DROP TABLE IF EXISTS overtime_rule_tiers;
+DROP TABLE IF EXISTS payroll_policies;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS positions;
+DROP TABLE IF EXISTS departments;
+DROP TABLE IF EXISTS factory_locations;

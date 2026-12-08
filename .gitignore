@@ -1,0 +1,11 @@
+.env
+backend/.env
+backend/bin/
+backend/tmp/
+backend/uploads/
+web/node_modules/
+web/dist/
+uploads/
+*.log
+*.exe
+coverage.out
